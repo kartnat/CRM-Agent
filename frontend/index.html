@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Get in touch</title>
+  <style>
+    body { font: 15px system-ui, sans-serif; max-width: 480px; margin: 60px auto; padding: 0 20px; color: #222; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    p.sub { color: #666; margin-top: 0; }
+    label { display: block; margin-top: 14px; font-weight: 600; font-size: 13px; }
+    input, textarea { width: 100%; padding: 9px 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; font: inherit; box-sizing: border-box; }
+    button { margin-top: 20px; padding: 10px 18px; background: #ff7a59; color: white; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #status { margin-top: 16px; padding: 10px 12px; border-radius: 6px; display: none; }
+    #status.ok { display: block; background: #e8f5e9; color: #1b5e20; }
+    #status.err { display: block; background: #fdecea; color: #b71c1c; }
+  </style>
+</head>
+<body>
+  <h1>Talk to sales</h1>
+  <p class="sub">Drop your details and we'll be in touch.</p>
+
+  <form id="lead-form">
+    <label>First name <input name="firstname" required></label>
+    <label>Last name <input name="lastname" required></label>
+    <label>Work email <input name="email" type="email" required></label>
+    <label>Company <input name="company"></label>
+    <label>Job title <input name="jobtitle"></label>
+    <label>Phone <input name="phone"></label>
+    <label>Website <input name="website"></label>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="status"></div>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const status = document.getElementById('status');
+    const button = form.querySelector('button');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      status.className = '';
+      status.textContent = '';
+
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const r = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await r.json();
+        if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+        status.className = 'ok';
+        status.textContent = `Thanks! We received your info (lead id ${body.id}).`;
+        form.reset();
+      } catch (err) {
+        status.className = 'err';
+        status.textContent = `Something went wrong: ${err.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
