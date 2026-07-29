@@ -1,0 +1,20 @@
+# Core enrichment agent dependencies
+# Install with: pip install -r requirements-enrichment.txt
+
+langgraph>=0.2
+langchain>=0.3
+langchain-openai>=0.2
+langchain-community>=0.3
+langchain-core>=0.3
+
+# LLM provider
+openai>=1.0
+
+# Web search — one or both
+duckduckgo-search>=6.0       # free, no API key required (fallback)
+tavily-python>=0.3           # higher quality, requires TAVILY_API_KEY
+
+# Already present in env but listed for completeness
+flask>=3.0
+requests>=2.31
+pydantic>=2.0

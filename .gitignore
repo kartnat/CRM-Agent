@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# Logs
+logs/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -13,3 +16,4 @@ env/
 .env
 .env.*
 !.env.example
+agent/enrichment/secrets.py
