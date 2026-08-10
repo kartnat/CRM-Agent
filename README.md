@@ -111,8 +111,9 @@ TAVILY_API_KEY = ""               # optional; leave blank to use free DuckDuckGo
 
 ```bash
 pip install -r requirements-enrichment.txt
-in your venv/conda environment
 ```
+in your venv/conda environment
+
 
 ## Running
 
@@ -159,3 +160,4 @@ python -m agent.enrichment.run <hubspot_contact_id>
 ```
 
 Logs are written to `logs/enrichment.log`, **overwritten on each run** of the poller or orchestrator.
+
