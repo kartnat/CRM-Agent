@@ -14,7 +14,7 @@ from pathlib import Path
 LOG_DIR  = Path(__file__).resolve().parents[2] / "logs"
 LOG_FILE = LOG_DIR / "enrichment.log"
 
-FMT = "%(asctime)s  %(levelname)-8s  %(name)s  %(message)s"
+FMT = "%(asctime)s  %(levelname)-7s [%(threadName)-8s] %(name)s  %(message)s"
 DATE_FMT = "%Y-%m-%d %H:%M:%S"
 
 
@@ -33,9 +33,8 @@ def setup_logging(level_console: int = logging.INFO, level_file: int = logging.D
     ch.setFormatter(logging.Formatter(FMT, DATE_FMT))
     root.addHandler(ch)
 
-    # Rotating file — DEBUG so nothing is lost
-    from logging.handlers import RotatingFileHandler
-    fh = RotatingFileHandler(LOG_FILE, maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8")
+    # File — DEBUG, mode='w' so each fresh run overwrites the previous log
+    fh = logging.FileHandler(LOG_FILE, mode="w", encoding="utf-8")
     fh.setLevel(level_file)
     fh.setFormatter(logging.Formatter(FMT, DATE_FMT))
     root.addHandler(fh)

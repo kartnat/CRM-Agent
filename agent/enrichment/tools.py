@@ -21,7 +21,7 @@ def web_search(query: str) -> str:
     if tavily_key:
         from tavily import TavilyClient
         client = TavilyClient(api_key=tavily_key)
-        resp = client.search(query, max_results=5)
+        resp     = client.search(query, max_results=5)
         results = resp.get("results", [])
         snippets = [
             f"[{r['title']}]\n{r['url']}\n{r.get('content', '')[:600]}"

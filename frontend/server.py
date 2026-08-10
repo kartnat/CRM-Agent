@@ -15,9 +15,19 @@ import sys
 import requests
 from flask import Flask, jsonify, request, send_from_directory
 
+# Prefer an explicit env var; otherwise fall back to agent/enrichment/secrets.py
+# so the whole pipeline runs with no shell exports.
 TOKEN = os.environ.get("HUBSPOT_TOKEN")
 if not TOKEN:
-    sys.exit("Set HUBSPOT_TOKEN env var first:  export HUBSPOT_TOKEN='pat-...'")
+    _AGENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent")
+    sys.path.insert(0, os.path.abspath(_AGENT))
+    try:
+        from enrichment import secrets
+        TOKEN = secrets.HUBSPOT_TOKEN
+    except Exception:
+        TOKEN = None
+if not TOKEN:
+    sys.exit("No HubSpot token — set HUBSPOT_TOKEN env var or fill agent/enrichment/secrets.py")
 
 HUBSPOT = "https://api.hubapi.com"
 HEADERS = {
